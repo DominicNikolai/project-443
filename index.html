@@ -10,6 +10,22 @@
     <script type="module" src="script.js"></script>
   </head>
   <body>
-
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="smoke" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".00713" result="t"></feTurbulence>
+        <feComponentTransfer>
+          <feFuncA type="discrete" tableValues="1"></feFuncA>
+        </feComponentTransfer>
+        <feGaussianBlur stdDeviation="5" result="i"></feGaussianBlur>
+        <feBlend in="SourceGraphic" in2="t" mode="exclusion"></feBlend>
+        <feDisplacementMap
+          in="i"
+          scale="180"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        ></feDisplacementMap>
+      </filter>
+    </svg>
+    <div class="am-background"></div>
   </body>
 </html>
